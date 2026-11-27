@@ -1,0 +1,20 @@
+services:
+  vscode-dev:
+    build:
+      context: .
+      args:
+        USERNAME: ${USERNAME:?USERNAME not set - see .env}
+        USER_UID: ${USER_UID:?USER_UID not set}
+        GROUPNAME: ${GROUPNAME:?GROUPNAME not set}
+        USER_GID: ${USER_GID:?USER_GID not set}
+    image: vscode-ubuntu
+    container_name: vscode-dev
+    userns_mode: keep-id
+    user: root
+    ports:
+      - "2222:22"
+      - "3000:3000"
+    volumes:
+      - ${HOME}/dev:/home/${USERNAME}/dev
+      - ${HOME}/.ssh/authorized_keys:/home/${USERNAME}/.ssh/authorized_keys:ro
+    restart: unless-stopped
